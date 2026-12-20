@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Liberté économique et prospérité — version cartoon</title>
+  <title>Liberté économique et prospérité — style pixel</title>
   <style>
     :root {
-      color-scheme: light;
-      --ink: #17324d;
-      --muted: #526577;
-      --sky: #eaf6ff;
-      --green: #22c55e;
-      --gold: #ffd166;
+      color-scheme: dark;
+      --bg: #050814;
+      --panel: #0b1220;
+      --text: #f8fafc;
+      --muted: #a7b4c8;
       --blue: #4d96ff;
-      --red: #ff6b6b;
+      --red: #ff4d4d;
+      --gold: #ffd166;
+      --green: #22c55e;
       --purple: #a78bfa;
     }
     * {
@@ -22,9 +23,9 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: linear-gradient(135deg, #dff3ff 0, #f7fcff 55%, #e8f8ee 100%);
-      color: var(--ink);
-      font-family: ui-rounded, "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+      background: radial-gradient(circle at top left, #102a52 0, transparent 38%), radial-gradient(circle at bottom right, #251b4d 0, transparent 36%), var(--bg);
+      color: var(--text);
+      font-family: "Trebuchet MS", system-ui, sans-serif;
     }
     button,
     input {
@@ -50,7 +51,8 @@
     }
     .eyebrow {
       margin: 0 0 6px;
-      color: #0f766e;
+      color: var(--blue);
+      font-family: "Courier New", monospace;
       font-size: .75rem;
       font-weight: 900;
       letter-spacing: .14em;
@@ -63,6 +65,7 @@
     }
     .duration {
       color: var(--muted);
+      font-family: "Courier New", monospace;
       font-size: .85rem;
       white-space: nowrap;
     }
@@ -71,66 +74,27 @@
       overflow: hidden;
       aspect-ratio: 16 / 9;
       min-height: 360px;
-      border: 4px solid var(--ink);
-      border-radius: 28px;
-      background: linear-gradient(#dff3ff 0%, #f7fcff 68%, #d9f7e3 68%);
-      box-shadow: 0 10px 0 #17324d22;
+      border: 4px solid var(--blue);
+      border-radius: 20px;
+      background: radial-gradient(circle at 20% 20%, #102a52 0, transparent 34%), radial-gradient(circle at 85% 80%, #251b4d 0, transparent 32%), var(--panel);
+      box-shadow: 0 0 0 4px var(--bg), 0 0 42px #4d96ff33;
     }
-    .scenery {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-    }
-    .cloud {
-      position: absolute;
-      width: 92px;
-      height: 30px;
-      border-radius: 999px;
-      background: #ffffffcc;
-    }
-    .cloud::before,
-    .cloud::after {
+    .stage::before {
       content: "";
       position: absolute;
-      border-radius: 50%;
-      background: #ffffffcc;
+      inset: 0;
+      z-index: 0;
+      background-image: linear-gradient(#4d96ff12 1px, transparent 1px), linear-gradient(90deg, #4d96ff12 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
     }
-    .cloud::before {
-      width: 42px;
-      height: 42px;
-      top: -20px;
-      left: 14px;
-    }
-    .cloud::after {
-      width: 32px;
-      height: 32px;
-      top: -14px;
-      right: 12px;
-    }
-    .cloud-one {
-      top: 12%;
-      left: 8%;
-    }
-    .cloud-two {
-      top: 20%;
-      right: 10%;
-      transform: scale(.8);
-    }
-    .hill {
+    .stage::after {
+      content: "";
       position: absolute;
-      bottom: -90px;
-      width: 62%;
-      height: 190px;
-      border-radius: 50% 50% 0 0;
-      background: #b7e4c7;
-    }
-    .hill-left {
-      left: -12%;
-    }
-    .hill-right {
-      right: -12%;
-      background: #95d5b2;
+      inset: 0;
+      z-index: 2;
+      background: repeating-linear-gradient(0deg, #ffffff05 0 2px, transparent 2px 4px);
+      pointer-events: none;
     }
     .scene {
       position: absolute;
@@ -153,12 +117,13 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 900px;
+      max-width: 920px;
       text-align: center;
     }
     .kicker {
       margin: 0 0 12px;
-      color: #0f766e;
+      color: var(--blue);
+      font-family: "Courier New", monospace;
       font-size: clamp(.7rem, 1.2vw, .85rem);
       font-weight: 900;
       letter-spacing: .14em;
@@ -166,12 +131,24 @@
     }
     .scene h2 {
       margin: 0 0 20px;
-      font-size: clamp(1.6rem, 4.2vw, 3.3rem);
-      line-height: 1.08;
-      letter-spacing: -.03em;
+      font-family: Impact, "Arial Narrow", "Trebuchet MS", sans-serif;
+      font-size: clamp(1.8rem, 4.6vw, 3.8rem);
+      line-height: 1.02;
+      letter-spacing: .01em;
+      text-transform: uppercase;
+      text-shadow: 4px 4px 0 #000000;
     }
-    .scene h2 .accent {
-      color: #16a34a;
+    .scene h2 .accent-blue {
+      color: var(--blue);
+    }
+    .scene h2 .accent-green {
+      color: var(--green);
+    }
+    .scene h2 .accent-red {
+      color: var(--red);
+    }
+    .scene h2 .accent-gold {
+      color: var(--gold);
     }
     .scene p {
       color: var(--muted);
@@ -186,44 +163,46 @@
       text-align: left;
     }
     .hero-copy {
-      max-width: 620px;
+      max-width: 650px;
     }
     .hero-title {
-      font-size: clamp(1.9rem, 4.8vw, 3.9rem) !important;
+      font-size: clamp(2rem, 5vw, 4.2rem) !important;
     }
-    .mascot {
+    .pixel-art {
       display: block;
-      width: 150px;
       height: auto;
+      shape-rendering: crispEdges;
+    }
+    .pixel-hero {
+      width: 170px;
       flex: 0 0 auto;
     }
-    .mascot.small {
+    .pixel-small {
       width: 96px;
     }
-    .person {
-      display: block;
+    .pixel-person {
       width: 84px;
-      height: auto;
       margin: 0 auto 8px;
       color: var(--blue);
-      transform-origin: center bottom;
     }
-    .person.green {
+    .pixel-person.green {
       color: var(--green);
     }
-    .person.orange {
+    .pixel-person.orange {
       color: var(--gold);
     }
-    .person.purple {
+    .pixel-person.purple {
       color: var(--purple);
     }
-    .scene.active .mascot {
-      animation: bob 2s ease-in-out infinite;
+    .scene.active .pixel-hero,
+    .scene.active .pixel-small {
+      animation: bob 2s steps(2, end) infinite;
     }
-    .scene.active .person {
-      animation: bounce 1.8s ease-in-out infinite;
+    .scene.active .pixel-person {
+      animation: bounce 1.8s steps(2, end) infinite;
+      transform-origin: center bottom;
     }
-    .scene.active .person.delay {
+    .scene.active .pixel-person.delay {
       animation-delay: .25s;
     }
     .guide {
@@ -235,14 +214,16 @@
     }
     .bubble {
       position: relative;
-      max-width: 560px;
+      max-width: 600px;
       padding: 12px 18px;
-      border: 3px solid var(--ink);
-      border-radius: 18px;
-      background: #ffffff;
-      color: var(--ink);
-      font-weight: 800;
+      border: 3px solid var(--blue);
+      border-radius: 4px;
+      background: #0b1220;
+      color: var(--text);
+      font-family: "Courier New", monospace;
+      font-weight: 900;
       line-height: 1.35;
+      box-shadow: 5px 5px 0 #000000;
     }
     .bubble::before {
       content: "";
@@ -251,9 +232,9 @@
       top: 50%;
       width: 14px;
       height: 14px;
-      border-left: 3px solid var(--ink);
-      border-bottom: 3px solid var(--ink);
-      background: #ffffff;
+      border-left: 3px solid var(--blue);
+      border-bottom: 3px solid var(--blue);
+      background: #0b1220;
       transform: translateY(-50%) rotate(45deg);
     }
     .cards {
@@ -264,102 +245,120 @@
     }
     .card {
       padding: 18px 14px;
-      border: 3px solid var(--ink);
-      border-radius: 22px;
-      background: #ffffff;
-      box-shadow: 0 6px 0 #17324d18;
+      border: 3px solid var(--blue);
+      border-radius: 4px;
+      background: #0b1220;
+      box-shadow: 6px 6px 0 #000000;
     }
     .card h3 {
       margin: 0 0 6px;
-      font-size: 1.05rem;
+      font-family: Impact, "Arial Narrow", sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: .03em;
+      text-transform: uppercase;
     }
     .card p {
       margin: 0;
       font-size: .9rem;
     }
-    .card-icon {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 1.8rem;
-    }
     .footnote {
-      max-width: 720px;
+      max-width: 760px;
       margin: 16px auto 0;
     }
-    .flow {
+    .source {
+      margin-top: 14px;
+      color: #7f8da3;
+      font-family: "Courier New", monospace;
+      font-size: clamp(.65rem, 1.1vw, .78rem);
+    }
+    .country-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 22px 0;
+    }
+    .country-card {
+      padding: 18px;
+      border: 3px solid var(--blue);
+      border-radius: 4px;
+      background: #0b1220;
+      box-shadow: 6px 6px 0 #000000;
+      text-align: left;
+    }
+    .country-card.swiss {
+      border-color: var(--red);
+    }
+    .country-name {
+      margin: 0 0 8px;
+      font-family: "Courier New", monospace;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+    }
+    .big-stat {
+      margin: 0;
+      color: var(--gold);
+      font-family: Impact, "Arial Narrow", sans-serif;
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      line-height: 1;
+      text-shadow: 4px 4px 0 #000000;
+    }
+    .swiss .big-stat {
+      color: var(--red);
+    }
+    .country-card p {
+      margin: 8px 0 0;
+      font-size: .9rem;
+    }
+    .mega-stats {
       display: flex;
-      flex-wrap: wrap;
       justify-content: center;
-      align-items: center;
-      gap: 12px;
+      gap: 28px;
       margin: 24px 0;
     }
-    .flow-item {
-      padding: 13px 17px;
-      border: 3px solid var(--ink);
-      border-radius: 16px;
-      background: #ffffff;
-      color: var(--ink);
-      font-weight: 900;
-      box-shadow: 0 5px 0 #17324d18;
+    .mega-stat {
+      min-width: 180px;
+      padding: 18px;
+      border: 3px solid var(--green);
+      border-radius: 4px;
+      background: #0b1220;
+      box-shadow: 6px 6px 0 #000000;
     }
-    .flow-arrow {
-      color: #16a34a;
-      font-size: 1.6rem;
-      font-weight: 900;
+    .mega-stat:last-child {
+      border-color: var(--purple);
     }
-    .checks {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
+    .mega-stat .big-stat {
+      color: var(--green);
     }
-    .checks li {
-      padding: 8px 14px;
-      border: 2px solid #16a34a;
-      border-radius: 999px;
-      background: #dcfce7;
-      color: #166534;
-      font-weight: 800;
+    .mega-stat:last-child .big-stat {
+      color: var(--purple);
     }
-    .condition-grid {
+    .mega-stat p {
+      margin: 8px 0 0;
+      font-size: .9rem;
+    }
+    .actions {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      max-width: 700px;
+      max-width: 760px;
       margin: 22px auto;
+      text-align: left;
     }
-    .condition {
-      padding: 15px;
-      border: 3px solid var(--ink);
-      border-radius: 18px;
-      background: #ffffff;
-      font-weight: 900;
-      box-shadow: 0 5px 0 #17324d18;
+    .action {
+      padding: 14px 16px;
+      border: 3px solid var(--green);
+      border-radius: 4px;
+      background: #0b1220;
+      color: var(--text);
+      font-weight: 800;
+      box-shadow: 5px 5px 0 #000000;
     }
-    .condition span {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 1.6rem;
-    }
-    .risk-list {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin: 24px 0;
-    }
-    .risk {
-      padding: 14px 18px;
-      border: 3px solid var(--ink);
-      border-radius: 16px;
-      background: #ffe4e6;
-      color: #9f1239;
-      font-weight: 900;
-      box-shadow: 0 5px 0 #17324d18;
+    .action::before {
+      content: "✓";
+      margin-right: 10px;
+      color: var(--green);
+      font-family: "Courier New", monospace;
     }
     .formula {
       display: flex;
@@ -371,19 +370,19 @@
     }
     .formula span {
       padding: 12px 16px;
-      border: 3px solid var(--ink);
-      border-radius: 16px;
-      background: #dcfce7;
-      color: #166534;
+      border: 3px solid var(--blue);
+      border-radius: 4px;
+      background: #0b1220;
+      color: var(--text);
       font-weight: 900;
-      box-shadow: 0 5px 0 #17324d18;
+      box-shadow: 5px 5px 0 #000000;
     }
     .formula b {
-      color: #d97706;
+      color: var(--gold);
       font-size: 1.5rem;
     }
     .conclusion {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
     }
     .controls {
@@ -395,29 +394,31 @@
     }
     .control-button {
       padding: 10px 16px;
-      border: 3px solid var(--ink);
-      border-radius: 14px;
-      background: #ffffff;
-      color: var(--ink);
-      font-weight: 800;
+      border: 3px solid var(--blue);
+      border-radius: 4px;
+      background: #0b1220;
+      color: var(--text);
+      font-family: "Courier New", monospace;
+      font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 4px 0 #17324d22;
+      box-shadow: 4px 4px 0 #000000;
     }
     .control-button:hover {
-      background: #f0f9ff;
+      background: #102a52;
     }
     .control-button:focus-visible,
     input:focus-visible {
-      outline: 3px solid var(--blue);
+      outline: 3px solid var(--gold);
       outline-offset: 2px;
     }
     input[type="range"] {
       width: 100%;
-      accent-color: #16a34a;
+      accent-color: var(--blue);
       cursor: pointer;
     }
     .time {
       color: var(--muted);
+      font-family: "Courier New", monospace;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
@@ -431,7 +432,7 @@
       opacity: 0;
     }
     .scene.active .reveal {
-      animation: rise .65s ease both;
+      animation: rise .65s steps(4, end) both;
     }
     .scene.active .delay-1 {
       animation-delay: .12s;
@@ -455,10 +456,10 @@
     @keyframes bob {
       0%,
       100% {
-        transform: translateY(0) rotate(-2deg);
+        transform: translateY(0);
       }
       50% {
-        transform: translateY(-10px) rotate(2deg);
+        transform: translateY(-10px);
       }
     }
     @keyframes bounce {
@@ -476,7 +477,7 @@
         flex-direction: column;
       }
       .stage {
-        min-height: 600px;
+        min-height: 620px;
       }
       .scene {
         padding: 24px 18px;
@@ -486,8 +487,13 @@
         text-align: center;
       }
       .cards,
-      .condition-grid {
+      .country-grid,
+      .actions {
         grid-template-columns: 1fr;
+      }
+      .mega-stats {
+        flex-direction: column;
+        align-items: center;
       }
       .controls {
         grid-template-columns: auto auto 1fr;
@@ -517,149 +523,148 @@
 <body>
   <svg class="svg-defs" width="0" height="0" aria-hidden="true">
     <defs>
-      <symbol id="mascot" viewBox="0 0 120 150">
-        <ellipse cx="60" cy="143" rx="34" ry="5" fill="#17324d" opacity=".15"/>
-        <path d="M22 66 L6 48" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round"/>
-        <path d="M98 66 L114 44" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round"/>
-        <circle cx="60" cy="60" r="48" fill="#ffd166" stroke="#17324d" stroke-width="5"/>
-        <circle cx="45" cy="52" r="9" fill="#ffffff" stroke="#17324d" stroke-width="3"/>
-        <circle cx="75" cy="52" r="9" fill="#ffffff" stroke="#17324d" stroke-width="3"/>
-        <circle cx="47" cy="54" r="3.5" fill="#17324d"/>
-        <circle cx="77" cy="54" r="3.5" fill="#17324d"/>
-        <path d="M42 74 Q60 92 78 74" fill="none" stroke="#17324d" stroke-width="5" stroke-linecap="round"/>
-        <path d="M45 108 L40 134" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round"/>
-        <path d="M75 108 L80 134" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round"/>
-        <path d="M30 138 L44 138" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round"/>
-        <path d="M76 138 L90 138" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round"/>
+      <symbol id="pixel-hero" viewBox="0 0 64 64">
+        <rect x="16" y="4" width="32" height="28" fill="#ffd166" stroke="#050814" stroke-width="3"/>
+        <rect x="20" y="12" width="6" height="6" fill="#050814"/>
+        <rect x="38" y="12" width="6" height="6" fill="#050814"/>
+        <rect x="24" y="24" width="16" height="4" fill="#050814"/>
+        <rect x="12" y="32" width="40" height="20" fill="#4d96ff" stroke="#050814" stroke-width="3"/>
+        <rect x="4" y="36" width="8" height="16" fill="#ffd166" stroke="#050814" stroke-width="3"/>
+        <rect x="52" y="36" width="8" height="16" fill="#ffd166" stroke="#050814" stroke-width="3"/>
+        <rect x="16" y="52" width="12" height="8" fill="#050814"/>
+        <rect x="36" y="52" width="12" height="8" fill="#050814"/>
       </symbol>
-      <symbol id="person" viewBox="0 0 100 150">
-        <ellipse cx="50" cy="143" rx="28" ry="5" fill="#17324d" opacity=".15"/>
-        <circle cx="50" cy="34" r="25" fill="#ffd9b3" stroke="#17324d" stroke-width="4"/>
-        <path d="M28 25 Q50 0 72 25" fill="#17324d"/>
-        <circle cx="42" cy="32" r="4" fill="#17324d"/>
-        <circle cx="58" cy="32" r="4" fill="#17324d"/>
-        <path d="M42 44 Q50 51 58 44" fill="none" stroke="#17324d" stroke-width="4" stroke-linecap="round"/>
-        <rect x="25" y="62" width="50" height="55" rx="18" fill="currentColor" stroke="#17324d" stroke-width="4"/>
-        <path d="M25 76 L10 96" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round"/>
-        <path d="M75 76 L90 96" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round"/>
-        <path d="M40 117 L35 138" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round"/>
-        <path d="M60 117 L65 138" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round"/>
-        <path d="M27 140 L39 140" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round"/>
-        <path d="M61 140 L73 140" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round"/>
+      <symbol id="pixel-coin" viewBox="0 0 64 64">
+        <rect x="12" y="6" width="40" height="50" fill="#ffd166" stroke="#050814" stroke-width="3"/>
+        <rect x="20" y="18" width="6" height="6" fill="#050814"/>
+        <rect x="38" y="18" width="6" height="6" fill="#050814"/>
+        <rect x="24" y="34" width="16" height="4" fill="#050814"/>
+        <rect x="20" y="56" width="8" height="6" fill="#050814"/>
+        <rect x="36" y="56" width="8" height="6" fill="#050814"/>
+      </symbol>
+      <symbol id="pixel-person" viewBox="0 0 64 64">
+        <rect x="18" y="4" width="28" height="24" fill="#ffd9b3" stroke="#050814" stroke-width="3"/>
+        <rect x="24" y="12" width="5" height="5" fill="#050814"/>
+        <rect x="36" y="12" width="5" height="5" fill="#050814"/>
+        <rect x="26" y="22" width="12" height="3" fill="#050814"/>
+        <rect x="14" y="30" width="36" height="22" fill="currentColor" stroke="#050814" stroke-width="3"/>
+        <rect x="6" y="34" width="8" height="14" fill="currentColor" stroke="#050814" stroke-width="3"/>
+        <rect x="50" y="34" width="8" height="14" fill="currentColor" stroke="#050814" stroke-width="3"/>
+        <rect x="18" y="52" width="10" height="10" fill="#050814"/>
+        <rect x="36" y="52" width="10" height="10" fill="#050814"/>
+      </symbol>
+      <symbol id="pixel-chart" viewBox="0 0 64 64">
+        <rect x="4" y="40" width="10" height="20" fill="#4d96ff" stroke="#050814" stroke-width="2"/>
+        <rect x="20" y="28" width="10" height="32" fill="#22c55e" stroke="#050814" stroke-width="2"/>
+        <rect x="36" y="16" width="10" height="44" fill="#ffd166" stroke="#050814" stroke-width="2"/>
+        <rect x="52" y="6" width="10" height="54" fill="#ff4d4d" stroke="#050814" stroke-width="2"/>
       </symbol>
     </defs>
   </svg>
   <main class="app">
     <header class="header">
       <div>
-        <p class="eyebrow">Animation cartoon</p>
+        <p class="eyebrow">Animation pixel · 2000</p>
         <h1>Liberté économique et prospérité</h1>
       </div>
       <span class="duration">1 minute · 6 scènes</span>
     </header>
-    <section class="stage" id="stage" aria-label="Animation cartoon explicative sur la liberté économique et la prospérité">
-      <div class="scenery" aria-hidden="true">
-        <span class="cloud cloud-one"></span>
-        <span class="cloud cloud-two"></span>
-        <span class="hill hill-left"></span>
-        <span class="hill hill-right"></span>
-      </div>
+    <section class="stage" id="stage" aria-label="Animation pixel explicative sur la liberté économique et la prospérité">
       <section class="scene active" data-start="0" data-end="7">
         <div class="scene-content hero-layout">
-          <svg class="mascot reveal" aria-hidden="true"><use href="#mascot"/></svg>
+          <svg class="pixel-art pixel-hero reveal" aria-hidden="true"><use href="#pixel-hero"/></svg>
           <div class="hero-copy">
-            <p class="kicker reveal delay-1">Salut ! Je m’appelle Euro</p>
-            <h2 class="hero-title reveal delay-2">La liberté économique peut-elle rendre un pays <span class="accent">prospère</span> ?</h2>
-            <p class="reveal delay-3">Suis-moi, je t’explique avec des bonhommes !</p>
+            <p class="kicker reveal delay-1">Défendons-la</p>
+            <h2 class="hero-title reveal delay-2">La liberté économique : <span class="accent-blue">le levier</span> de la <span class="accent-green">prospérité</span> ?</h2>
+            <p class="reveal delay-3">Des chiffres, des pays, des idées à mettre en place.</p>
           </div>
         </div>
       </section>
       <section class="scene" data-start="7" data-end="16">
         <div class="scene-content">
-          <p class="kicker reveal">1 · Définition</p>
-          <h2 class="reveal delay-1">Pouvoir agir dans l’économie</h2>
+          <p class="kicker reveal">01 · Définition</p>
+          <h2 class="reveal delay-1">Pouvoir <span class="accent-blue">agir</span> dans l’économie</h2>
           <div class="cards reveal delay-2">
             <article class="card">
-              <svg class="person" aria-hidden="true"><use href="#person"/></svg>
+              <svg class="pixel-art pixel-person" aria-hidden="true"><use href="#pixel-person"/></svg>
               <h3>Entreprendre</h3>
               <p>Créer une entreprise ou une activité.</p>
             </article>
             <article class="card">
-              <svg class="person green delay" aria-hidden="true"><use href="#person"/></svg>
+              <svg class="pixel-art pixel-person green delay" aria-hidden="true"><use href="#pixel-person"/></svg>
               <h3>Investir</h3>
               <p>Mobiliser du capital pour grandir.</p>
             </article>
             <article class="card">
-              <svg class="person orange delay" aria-hidden="true"><use href="#person"/></svg>
+              <svg class="pixel-art pixel-person orange delay" aria-hidden="true"><use href="#pixel-person"/></svg>
               <h3>Échanger</h3>
               <p>Commercer avec d’autres acteurs.</p>
             </article>
           </div>
           <div class="guide reveal delay-3">
-            <svg class="mascot small" aria-hidden="true"><use href="#mascot"/></svg>
-            <div class="bubble">avec des règles claires et des droits respectés !</div>
+            <svg class="pixel-art pixel-small" aria-hidden="true"><use href="#pixel-coin"/></svg>
+            <div class="bubble">Protéger ses résultats. Respecter des règles claires.</div>
           </div>
         </div>
       </section>
       <section class="scene" data-start="16" data-end="27">
         <div class="scene-content">
-          <p class="kicker reveal">2 · Le mécanisme</p>
-          <h2 class="reveal delay-1">Elle peut stimuler la <span class="accent">prospérité</span></h2>
-          <div class="flow reveal delay-2">
-            <span class="flow-item">💼 Investissement</span>
-            <span class="flow-arrow" aria-hidden="true">→</span>
-            <span class="flow-item">💡 Innovation</span>
-            <span class="flow-arrow" aria-hidden="true">→</span>
-            <span class="flow-item">⚙️ Productivité</span>
-            <span class="flow-arrow" aria-hidden="true">→</span>
-            <span class="flow-item">📈 Emplois et revenus</span>
+          <p class="kicker reveal">02 · Pays libéraux</p>
+          <h2 class="reveal delay-1">Des exemples <span class="accent-gold">chiffrés</span></h2>
+          <div class="country-grid reveal delay-2">
+            <article class="country-card">
+              <p class="country-name">🇸🇬 SINGAPOUR</p>
+              <p class="big-stat">84,1/100</p>
+              <p>1er · Index of Economic Freedom 2025</p>
+              <p>PIB/hab. : <strong>98 814 $</strong> en 2025</p>
+            </article>
+            <article class="country-card swiss">
+              <p class="country-name">🇨🇭 SUISSE</p>
+              <p class="big-stat">2e</p>
+              <p>Économie la plus libre · Heritage 2025</p>
+              <p>PIB/hab. : <strong>114 769 $</strong> en 2025</p>
+            </article>
           </div>
-          <ul class="checks reveal delay-3">
-            <li>Croissance</li>
-            <li>Compétitivité</li>
-            <li>Recettes publiques</li>
-          </ul>
-          <div class="guide reveal delay-3">
-            <svg class="mascot small" aria-hidden="true"><use href="#mascot"/></svg>
-            <div class="bubble">Voilà comment une bonne idée peut faire grandir un pays !</div>
-          </div>
+          <p class="source reveal delay-3">Sources : Heritage Foundation 2025 · Banque mondiale 2025</p>
         </div>
       </section>
       <section class="scene" data-start="27" data-end="38">
         <div class="scene-content">
-          <p class="kicker reveal">3 · Les conditions</p>
-          <h2 class="reveal delay-1">Mais ce n’est pas <span class="accent">automatique</span></h2>
-          <div class="condition-grid reveal delay-2">
-            <div class="condition"><span>🛡️</span>Droits de propriété</div>
-            <div class="condition"><span>⚖️</span>État de droit</div>
-            <div class="condition"><span>📚</span>Éducation et santé</div>
-            <div class="condition"><span>🏗️</span>Infrastructures</div>
+          <p class="kicker reveal">03 · Le constat global</p>
+          <h2 class="reveal delay-1">La liberté économique <span class="accent-green">compte</span></h2>
+          <div class="mega-stats reveal delay-2">
+            <div class="mega-stat">
+              <p class="big-stat">2×</p>
+              <p>revenus des pays libres ou majoritairement libres vs moyenne des autres pays</p>
+            </div>
+            <div class="mega-stat">
+              <p class="big-stat">3×</p>
+              <p>revenus vs pays économiquement réprimés</p>
+            </div>
           </div>
-          <div class="guide reveal delay-3">
-            <svg class="mascot small" aria-hidden="true"><use href="#mascot"/></svg>
-            <div class="bubble">Sans ces ingrédients, la croissance peut rester fragile.</div>
-          </div>
+          <p class="source reveal delay-3">Source : Heritage Foundation, Index of Economic Freedom 2025</p>
         </div>
       </section>
       <section class="scene" data-start="38" data-end="48">
         <div class="scene-content">
-          <p class="kicker reveal">4 · Les limites</p>
-          <h2 class="reveal delay-1">Sans règles adaptées...</h2>
-          <div class="risk-list reveal delay-2">
-            <span class="risk">⚠️ Monopoles</span>
-            <span class="risk">⚠️ Inégalités</span>
-            <span class="risk">⚠️ Pollution</span>
+          <p class="kicker reveal">04 · Passons à l’action</p>
+          <h2 class="reveal delay-1">Ce qu’il faut <span class="accent-green">faire</span></h2>
+          <div class="actions reveal delay-2">
+            <div class="action">Simplifier la création d’entreprise</div>
+            <div class="action">Protéger la propriété et les contrats</div>
+            <div class="action">Investir dans l’éducation et la formation</div>
+            <div class="action">Ouvrir les échanges et la concurrence</div>
           </div>
           <div class="guide reveal delay-3">
-            <svg class="mascot small" aria-hidden="true"><use href="#mascot"/></svg>
-            <div class="bubble">La liberté économique doit être encadrée pour rester bénéfique.</div>
+            <svg class="pixel-art pixel-small" aria-hidden="true"><use href="#pixel-hero"/></svg>
+            <div class="bubble">Moins de lourdeurs. De bonnes règles. Plus d’opportunités.</div>
           </div>
         </div>
       </section>
       <section class="scene" data-start="48" data-end="60">
         <div class="scene-content">
           <p class="kicker reveal">Conclusion</p>
-          <h2 class="reveal delay-1">Un levier puissant,<br>pas une <span class="accent">garantie</span>.</h2>
+          <h2 class="reveal delay-1">Défendons la <span class="accent-blue">liberté économique</span></h2>
           <div class="formula reveal delay-2">
             <span>Liberté économique</span>
             <b>+</b>
@@ -667,9 +672,10 @@
             <b>+</b>
             <span>Investissement dans les personnes</span>
           </div>
+          <p class="conclusion reveal delay-3">C’est cette combinaison qui peut produire une prospérité durable.</p>
           <div class="guide reveal delay-3">
-            <svg class="mascot small" aria-hidden="true"><use href="#mascot"/></svg>
-            <div class="bubble">C’est cette combinaison qui peut produire une prospérité durable !</div>
+            <svg class="pixel-art pixel-small" aria-hidden="true"><use href="#pixel-coin"/></svg>
+            <div class="bubble">La liberté économique est un levier puissant, pas une garantie automatique.</div>
           </div>
         </div>
       </section>
