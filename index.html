@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Liberté économique et prospérité</title>
+  <title>Liberté économique et prospérité — version cartoon</title>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #07111f;
-      --panel: #0f1d31;
-      --text: #f8fafc;
-      --muted: #a7b4c8;
-      --green: #34d399;
-      --gold: #fbbf24;
-      --blue: #60a5fa;
-      --red: #fb7185;
+      color-scheme: light;
+      --ink: #17324d;
+      --muted: #526577;
+      --sky: #eaf6ff;
+      --green: #22c55e;
+      --gold: #ffd166;
+      --blue: #4d96ff;
+      --red: #ff6b6b;
+      --purple: #a78bfa;
     }
     * {
       box-sizing: border-box;
@@ -22,13 +22,19 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at top left, #12345a 0, transparent 38%), radial-gradient(circle at bottom right, #123c35 0, transparent 36%), var(--bg);
-      color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #dff3ff 0, #f7fcff 55%, #e8f8ee 100%);
+      color: var(--ink);
+      font-family: ui-rounded, "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
     }
     button,
     input {
       font: inherit;
+    }
+    .svg-defs {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
     }
     .app {
       width: min(1120px, 100%);
@@ -44,10 +50,10 @@
     }
     .eyebrow {
       margin: 0 0 6px;
-      color: var(--green);
+      color: #0f766e;
       font-size: .75rem;
-      font-weight: 800;
-      letter-spacing: .16em;
+      font-weight: 900;
+      letter-spacing: .14em;
       text-transform: uppercase;
     }
     h1 {
@@ -65,37 +71,74 @@
       overflow: hidden;
       aspect-ratio: 16 / 9;
       min-height: 360px;
-      border: 1px solid #ffffff1a;
-      border-radius: 24px;
-      background: radial-gradient(circle at 20% 20%, #1e3a5f 0, transparent 32%), radial-gradient(circle at 85% 80%, #134e4a 0, transparent 30%), var(--panel);
-      box-shadow: 0 24px 70px #00000055;
+      border: 4px solid var(--ink);
+      border-radius: 28px;
+      background: linear-gradient(#dff3ff 0%, #f7fcff 68%, #d9f7e3 68%);
+      box-shadow: 0 10px 0 #17324d22;
     }
-    .stage::before,
-    .stage::after {
+    .scenery {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .cloud {
+      position: absolute;
+      width: 92px;
+      height: 30px;
+      border-radius: 999px;
+      background: #ffffffcc;
+    }
+    .cloud::before,
+    .cloud::after {
       content: "";
       position: absolute;
-      width: 240px;
-      height: 240px;
       border-radius: 50%;
-      opacity: .18;
-      filter: blur(2px);
+      background: #ffffffcc;
     }
-    .stage::before {
-      top: -100px;
-      right: -70px;
-      background: var(--green);
+    .cloud::before {
+      width: 42px;
+      height: 42px;
+      top: -20px;
+      left: 14px;
     }
-    .stage::after {
-      bottom: -130px;
-      left: -80px;
-      background: var(--blue);
+    .cloud::after {
+      width: 32px;
+      height: 32px;
+      top: -14px;
+      right: 12px;
+    }
+    .cloud-one {
+      top: 12%;
+      left: 8%;
+    }
+    .cloud-two {
+      top: 20%;
+      right: 10%;
+      transform: scale(.8);
+    }
+    .hill {
+      position: absolute;
+      bottom: -90px;
+      width: 62%;
+      height: 190px;
+      border-radius: 50% 50% 0 0;
+      background: #b7e4c7;
+    }
+    .hill-left {
+      left: -12%;
+    }
+    .hill-right {
+      right: -12%;
+      background: #95d5b2;
     }
     .scene {
       position: absolute;
       inset: 0;
+      z-index: 1;
       display: grid;
       place-items: center;
-      padding: clamp(24px, 5vw, 64px);
+      padding: clamp(24px, 5vw, 58px);
       opacity: 0;
       visibility: hidden;
       transform: translateY(16px);
@@ -114,86 +157,117 @@
       text-align: center;
     }
     .kicker {
-      margin: 0 0 14px;
-      color: var(--green);
+      margin: 0 0 12px;
+      color: #0f766e;
       font-size: clamp(.7rem, 1.2vw, .85rem);
-      font-weight: 800;
-      letter-spacing: .16em;
+      font-weight: 900;
+      letter-spacing: .14em;
       text-transform: uppercase;
     }
     .scene h2 {
-      margin: 0 0 22px;
-      font-size: clamp(1.6rem, 4.2vw, 3.4rem);
+      margin: 0 0 20px;
+      font-size: clamp(1.6rem, 4.2vw, 3.3rem);
       line-height: 1.08;
       letter-spacing: -.03em;
     }
     .scene h2 .accent {
-      color: var(--green);
+      color: #16a34a;
     }
     .scene p {
       color: var(--muted);
-      font-size: clamp(.95rem, 1.8vw, 1.25rem);
-      line-height: 1.5;
+      font-size: clamp(.95rem, 1.8vw, 1.2rem);
+      line-height: 1.45;
+    }
+    .hero-layout {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      text-align: left;
+    }
+    .hero-copy {
+      max-width: 620px;
     }
     .hero-title {
-      font-size: clamp(2rem, 5.4vw, 4.4rem) !important;
+      font-size: clamp(1.9rem, 4.8vw, 3.9rem) !important;
     }
-    .hero-visual {
+    .mascot {
+      display: block;
+      width: 150px;
+      height: auto;
+      flex: 0 0 auto;
+    }
+    .mascot.small {
+      width: 96px;
+    }
+    .person {
+      display: block;
+      width: 84px;
+      height: auto;
+      margin: 0 auto 8px;
+      color: var(--blue);
+      transform-origin: center bottom;
+    }
+    .person.green {
+      color: var(--green);
+    }
+    .person.orange {
+      color: var(--gold);
+    }
+    .person.purple {
+      color: var(--purple);
+    }
+    .scene.active .mascot {
+      animation: bob 2s ease-in-out infinite;
+    }
+    .scene.active .person {
+      animation: bounce 1.8s ease-in-out infinite;
+    }
+    .scene.active .person.delay {
+      animation-delay: .25s;
+    }
+    .guide {
       display: flex;
-      justify-content: center;
       align-items: center;
-      gap: 18px;
-      margin-top: 28px;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
     }
-    .coin {
-      display: grid;
-      place-items: center;
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #fde68a, var(--gold));
-      color: #78350f;
-      font-size: 1.8rem;
-      font-weight: 900;
-      box-shadow: 0 12px 30px #fbbf2433;
+    .bubble {
+      position: relative;
+      max-width: 560px;
+      padding: 12px 18px;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      background: #ffffff;
+      color: var(--ink);
+      font-weight: 800;
+      line-height: 1.35;
     }
-    .coin:last-child {
-      background: linear-gradient(145deg, #a7f3d0, var(--green));
-      color: #064e3b;
-      box-shadow: 0 12px 30px #34d39933;
-    }
-    .scene.active .coin:first-child {
-      animation: float 2.4s ease-in-out infinite;
-    }
-    .scene.active .coin:last-child {
-      animation: float 2.4s .4s ease-in-out infinite;
-    }
-    .hero-arrow {
-      color: var(--muted);
-      font-size: 2rem;
+    .bubble::before {
+      content: "";
+      position: absolute;
+      left: -12px;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border-left: 3px solid var(--ink);
+      border-bottom: 3px solid var(--ink);
+      background: #ffffff;
+      transform: translateY(-50%) rotate(45deg);
     }
     .cards {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
-      margin: 24px 0;
+      margin: 22px 0;
     }
     .card {
-      padding: 20px 14px;
-      border: 1px solid #ffffff14;
-      border-radius: 18px;
-      background: #ffffff0a;
-    }
-    .card .icon {
-      display: grid;
-      place-items: center;
-      width: 44px;
-      height: 44px;
-      margin: 0 auto 10px;
-      border-radius: 14px;
-      background: #34d39921;
-      color: var(--green);
-      font-size: 1.4rem;
+      padding: 18px 14px;
+      border: 3px solid var(--ink);
+      border-radius: 22px;
+      background: #ffffff;
+      box-shadow: 0 6px 0 #17324d18;
     }
     .card h3 {
       margin: 0 0 6px;
@@ -203,9 +277,14 @@
       margin: 0;
       font-size: .9rem;
     }
+    .card-icon {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1.8rem;
+    }
     .footnote {
       max-width: 720px;
-      margin: 18px auto 0;
+      margin: 16px auto 0;
     }
     .flow {
       display: flex;
@@ -213,19 +292,21 @@
       justify-content: center;
       align-items: center;
       gap: 12px;
-      margin: 26px 0;
+      margin: 24px 0;
     }
     .flow-item {
-      padding: 14px 18px;
-      border: 1px solid #60a5fa44;
-      border-radius: 14px;
-      background: #60a5fa16;
-      color: #dbeafe;
-      font-weight: 700;
+      padding: 13px 17px;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      background: #ffffff;
+      color: var(--ink);
+      font-weight: 900;
+      box-shadow: 0 5px 0 #17324d18;
     }
     .flow-arrow {
-      color: var(--green);
-      font-size: 1.5rem;
+      color: #16a34a;
+      font-size: 1.6rem;
+      font-weight: 900;
     }
     .checks {
       display: flex;
@@ -238,23 +319,31 @@
     }
     .checks li {
       padding: 8px 14px;
+      border: 2px solid #16a34a;
       border-radius: 999px;
-      background: #34d39916;
-      color: #a7f3d0;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 800;
     }
     .condition-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
       max-width: 700px;
-      margin: 24px auto;
+      margin: 22px auto;
     }
     .condition {
-      padding: 16px;
-      border: 1px solid #ffffff14;
-      border-radius: 16px;
-      background: #ffffff0a;
-      font-weight: 700;
+      padding: 15px;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      background: #ffffff;
+      font-weight: 900;
+      box-shadow: 0 5px 0 #17324d18;
+    }
+    .condition span {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1.6rem;
     }
     .risk-list {
       display: flex;
@@ -265,11 +354,12 @@
     }
     .risk {
       padding: 14px 18px;
-      border: 1px solid #fb718544;
-      border-radius: 14px;
-      background: #fb718514;
-      color: #fecdd3;
-      font-weight: 700;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      background: #ffe4e6;
+      color: #9f1239;
+      font-weight: 900;
+      box-shadow: 0 5px 0 #17324d18;
     }
     .formula {
       display: flex;
@@ -277,19 +367,20 @@
       justify-content: center;
       align-items: center;
       gap: 10px;
-      margin: 26px auto;
+      margin: 24px auto;
     }
     .formula span {
       padding: 12px 16px;
-      border: 1px solid #34d39944;
-      border-radius: 12px;
-      background: #34d39916;
-      color: #d1fae5;
-      font-weight: 700;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 900;
+      box-shadow: 0 5px 0 #17324d18;
     }
     .formula b {
-      color: var(--gold);
-      font-size: 1.4rem;
+      color: #d97706;
+      font-size: 1.5rem;
     }
     .conclusion {
       max-width: 760px;
@@ -304,14 +395,16 @@
     }
     .control-button {
       padding: 10px 16px;
-      border: 1px solid #ffffff1f;
-      border-radius: 12px;
-      background: #ffffff0a;
-      color: var(--text);
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      background: #ffffff;
+      color: var(--ink);
+      font-weight: 800;
       cursor: pointer;
+      box-shadow: 0 4px 0 #17324d22;
     }
     .control-button:hover {
-      background: #ffffff14;
+      background: #f0f9ff;
     }
     .control-button:focus-visible,
     input:focus-visible {
@@ -320,7 +413,7 @@
     }
     input[type="range"] {
       width: 100%;
-      accent-color: var(--green);
+      accent-color: #16a34a;
       cursor: pointer;
     }
     .time {
@@ -359,13 +452,22 @@
         transform: none;
       }
     }
-    @keyframes float {
+    @keyframes bob {
+      0%,
+      100% {
+        transform: translateY(0) rotate(-2deg);
+      }
+      50% {
+        transform: translateY(-10px) rotate(2deg);
+      }
+    }
+    @keyframes bounce {
       0%,
       100% {
         transform: translateY(0);
       }
       50% {
-        transform: translateY(-8px);
+        transform: translateY(-7px);
       }
     }
     @media (max-width: 640px) {
@@ -374,10 +476,14 @@
         flex-direction: column;
       }
       .stage {
-        min-height: 560px;
+        min-height: 600px;
       }
       .scene {
         padding: 24px 18px;
+      }
+      .hero-layout {
+        flex-direction: column;
+        text-align: center;
       }
       .cards,
       .condition-grid {
@@ -389,6 +495,12 @@
       .time {
         grid-column: 1 / -1;
         text-align: center;
+      }
+      .guide {
+        flex-direction: column;
+      }
+      .bubble::before {
+        display: none;
       }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -403,23 +515,62 @@
   </style>
 </head>
 <body>
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <symbol id="mascot" viewBox="0 0 120 150">
+        <ellipse cx="60" cy="143" rx="34" ry="5" fill="#17324d" opacity=".15"/>
+        <path d="M22 66 L6 48" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round"/>
+        <path d="M98 66 L114 44" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="60" cy="60" r="48" fill="#ffd166" stroke="#17324d" stroke-width="5"/>
+        <circle cx="45" cy="52" r="9" fill="#ffffff" stroke="#17324d" stroke-width="3"/>
+        <circle cx="75" cy="52" r="9" fill="#ffffff" stroke="#17324d" stroke-width="3"/>
+        <circle cx="47" cy="54" r="3.5" fill="#17324d"/>
+        <circle cx="77" cy="54" r="3.5" fill="#17324d"/>
+        <path d="M42 74 Q60 92 78 74" fill="none" stroke="#17324d" stroke-width="5" stroke-linecap="round"/>
+        <path d="M45 108 L40 134" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round"/>
+        <path d="M75 108 L80 134" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round"/>
+        <path d="M30 138 L44 138" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round"/>
+        <path d="M76 138 L90 138" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="person" viewBox="0 0 100 150">
+        <ellipse cx="50" cy="143" rx="28" ry="5" fill="#17324d" opacity=".15"/>
+        <circle cx="50" cy="34" r="25" fill="#ffd9b3" stroke="#17324d" stroke-width="4"/>
+        <path d="M28 25 Q50 0 72 25" fill="#17324d"/>
+        <circle cx="42" cy="32" r="4" fill="#17324d"/>
+        <circle cx="58" cy="32" r="4" fill="#17324d"/>
+        <path d="M42 44 Q50 51 58 44" fill="none" stroke="#17324d" stroke-width="4" stroke-linecap="round"/>
+        <rect x="25" y="62" width="50" height="55" rx="18" fill="currentColor" stroke="#17324d" stroke-width="4"/>
+        <path d="M25 76 L10 96" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round"/>
+        <path d="M75 76 L90 96" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round"/>
+        <path d="M40 117 L35 138" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round"/>
+        <path d="M60 117 L65 138" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round"/>
+        <path d="M27 140 L39 140" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round"/>
+        <path d="M61 140 L73 140" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
   <main class="app">
     <header class="header">
       <div>
-        <p class="eyebrow">Animation explicative</p>
+        <p class="eyebrow">Animation cartoon</p>
         <h1>Liberté économique et prospérité</h1>
       </div>
       <span class="duration">1 minute · 6 scènes</span>
     </header>
-    <section class="stage" id="stage" aria-label="Animation explicative sur la liberté économique et la prospérité">
+    <section class="stage" id="stage" aria-label="Animation cartoon explicative sur la liberté économique et la prospérité">
+      <div class="scenery" aria-hidden="true">
+        <span class="cloud cloud-one"></span>
+        <span class="cloud cloud-two"></span>
+        <span class="hill hill-left"></span>
+        <span class="hill hill-right"></span>
+      </div>
       <section class="scene active" data-start="0" data-end="7">
-        <div class="scene-content">
-          <p class="kicker reveal">Question économique</p>
-          <h2 class="hero-title reveal delay-1">La liberté économique peut-elle rendre un pays <span class="accent">prospère</span> ?</h2>
-          <div class="hero-visual reveal delay-2" aria-hidden="true">
-            <span class="coin">€</span>
-            <span class="hero-arrow">→</span>
-            <span class="coin">↗</span>
+        <div class="scene-content hero-layout">
+          <svg class="mascot reveal" aria-hidden="true"><use href="#mascot"/></svg>
+          <div class="hero-copy">
+            <p class="kicker reveal delay-1">Salut ! Je m’appelle Euro</p>
+            <h2 class="hero-title reveal delay-2">La liberté économique peut-elle rendre un pays <span class="accent">prospère</span> ?</h2>
+            <p class="reveal delay-3">Suis-moi, je t’explique avec des bonhommes !</p>
           </div>
         </div>
       </section>
@@ -429,22 +580,25 @@
           <h2 class="reveal delay-1">Pouvoir agir dans l’économie</h2>
           <div class="cards reveal delay-2">
             <article class="card">
-              <span class="icon" aria-hidden="true">↗</span>
+              <svg class="person" aria-hidden="true"><use href="#person"/></svg>
               <h3>Entreprendre</h3>
               <p>Créer une entreprise ou une activité.</p>
             </article>
             <article class="card">
-              <span class="icon" aria-hidden="true">◆</span>
+              <svg class="person green delay" aria-hidden="true"><use href="#person"/></svg>
               <h3>Investir</h3>
               <p>Mobiliser du capital pour grandir.</p>
             </article>
             <article class="card">
-              <span class="icon" aria-hidden="true">⇄</span>
+              <svg class="person orange delay" aria-hidden="true"><use href="#person"/></svg>
               <h3>Échanger</h3>
               <p>Commercer avec d’autres acteurs.</p>
             </article>
           </div>
-          <p class="footnote reveal delay-3">avec des règles claires et des droits respectés.</p>
+          <div class="guide reveal delay-3">
+            <svg class="mascot small" aria-hidden="true"><use href="#mascot"/></svg>
+            <div class="bubble">avec des règles claires et des droits respectés !</div>
+          </div>
         </div>
       </section>
       <section class="scene" data-start="16" data-end="27">
@@ -452,19 +606,23 @@
           <p class="kicker reveal">2 · Le mécanisme</p>
           <h2 class="reveal delay-1">Elle peut stimuler la <span class="accent">prospérité</span></h2>
           <div class="flow reveal delay-2">
-            <span class="flow-item">Investissement</span>
+            <span class="flow-item">💼 Investissement</span>
             <span class="flow-arrow" aria-hidden="true">→</span>
-            <span class="flow-item">Innovation</span>
+            <span class="flow-item">💡 Innovation</span>
             <span class="flow-arrow" aria-hidden="true">→</span>
-            <span class="flow-item">Productivité</span>
+            <span class="flow-item">⚙️ Productivité</span>
             <span class="flow-arrow" aria-hidden="true">→</span>
-            <span class="flow-item">Emplois et revenus</span>
+            <span class="flow-item">📈 Emplois et revenus</span>
           </div>
           <ul class="checks reveal delay-3">
             <li>Croissance</li>
             <li>Compétitivité</li>
             <li>Recettes publiques</li>
           </ul>
+          <div class="guide reveal delay-3">
+            <svg class="mascot small" aria-hidden="true"><use href="#mascot"/></svg>
+            <div class="bubble">Voilà comment une bonne idée peut faire grandir un pays !</div>
+          </div>
         </div>
       </section>
       <section class="scene" data-start="27" data-end="38">
@@ -472,12 +630,15 @@
           <p class="kicker reveal">3 · Les conditions</p>
           <h2 class="reveal delay-1">Mais ce n’est pas <span class="accent">automatique</span></h2>
           <div class="condition-grid reveal delay-2">
-            <div class="condition">Droits de propriété</div>
-            <div class="condition">État de droit</div>
-            <div class="condition">Éducation et santé</div>
-            <div class="condition">Infrastructures</div>
+            <div class="condition"><span>🛡️</span>Droits de propriété</div>
+            <div class="condition"><span>⚖️</span>État de droit</div>
+            <div class="condition"><span>📚</span>Éducation et santé</div>
+            <div class="condition"><span>🏗️</span>Infrastructures</div>
           </div>
-          <p class="footnote reveal delay-3">Sans ces conditions, la croissance peut rester fragile.</p>
+          <div class="guide reveal delay-3">
+            <svg class="mascot small" aria-hidden="true"><use href="#mascot"/></svg>
+            <div class="bubble">Sans ces ingrédients, la croissance peut rester fragile.</div>
+          </div>
         </div>
       </section>
       <section class="scene" data-start="38" data-end="48">
@@ -485,11 +646,14 @@
           <p class="kicker reveal">4 · Les limites</p>
           <h2 class="reveal delay-1">Sans règles adaptées...</h2>
           <div class="risk-list reveal delay-2">
-            <span class="risk">Monopoles</span>
-            <span class="risk">Inégalités</span>
-            <span class="risk">Pollution</span>
+            <span class="risk">⚠️ Monopoles</span>
+            <span class="risk">⚠️ Inégalités</span>
+            <span class="risk">⚠️ Pollution</span>
           </div>
-          <p class="footnote reveal delay-3">La liberté économique doit être encadrée pour rester bénéfique.</p>
+          <div class="guide reveal delay-3">
+            <svg class="mascot small" aria-hidden="true"><use href="#mascot"/></svg>
+            <div class="bubble">La liberté économique doit être encadrée pour rester bénéfique.</div>
+          </div>
         </div>
       </section>
       <section class="scene" data-start="48" data-end="60">
@@ -503,7 +667,10 @@
             <b>+</b>
             <span>Investissement dans les personnes</span>
           </div>
-          <p class="conclusion reveal delay-3">C’est cette combinaison qui peut produire une prospérité durable.</p>
+          <div class="guide reveal delay-3">
+            <svg class="mascot small" aria-hidden="true"><use href="#mascot"/></svg>
+            <div class="bubble">C’est cette combinaison qui peut produire une prospérité durable !</div>
+          </div>
         </div>
       </section>
     </section>
