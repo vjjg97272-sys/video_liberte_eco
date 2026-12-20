@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liberté économique et prospérité</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07111f;
+      --panel: #0f1d31;
+      --text: #f8fafc;
+      --muted: #a7b4c8;
+      --green: #34d399;
+      --gold: #fbbf24;
+      --blue: #60a5fa;
+      --red: #fb7185;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, #12345a 0, transparent 38%), radial-gradient(circle at bottom right, #123c35 0, transparent 36%), var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button,
+    input {
+      font: inherit;
+    }
+    .app {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      padding: clamp(16px, 3vw, 32px);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--green);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+      letter-spacing: -.02em;
+    }
+    .duration {
+      color: var(--muted);
+      font-size: .85rem;
+      white-space: nowrap;
+    }
+    .stage {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      min-height: 360px;
+      border: 1px solid #ffffff1a;
+      border-radius: 24px;
+      background: radial-gradient(circle at 20% 20%, #1e3a5f 0, transparent 32%), radial-gradient(circle at 85% 80%, #134e4a 0, transparent 30%), var(--panel);
+      box-shadow: 0 24px 70px #00000055;
+    }
+    .stage::before,
+    .stage::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      opacity: .18;
+      filter: blur(2px);
+    }
+    .stage::before {
+      top: -100px;
+      right: -70px;
+      background: var(--green);
+    }
+    .stage::after {
+      bottom: -130px;
+      left: -80px;
+      background: var(--blue);
+    }
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: clamp(24px, 5vw, 64px);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(16px);
+      transition: opacity .45s ease, transform .45s ease, visibility .45s;
+    }
+    .scene.active {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+    .scene-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 900px;
+      text-align: center;
+    }
+    .kicker {
+      margin: 0 0 14px;
+      color: var(--green);
+      font-size: clamp(.7rem, 1.2vw, .85rem);
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .scene h2 {
+      margin: 0 0 22px;
+      font-size: clamp(1.6rem, 4.2vw, 3.4rem);
+      line-height: 1.08;
+      letter-spacing: -.03em;
+    }
+    .scene h2 .accent {
+      color: var(--green);
+    }
+    .scene p {
+      color: var(--muted);
+      font-size: clamp(.95rem, 1.8vw, 1.25rem);
+      line-height: 1.5;
+    }
+    .hero-title {
+      font-size: clamp(2rem, 5.4vw, 4.4rem) !important;
+    }
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .coin {
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fde68a, var(--gold));
+      color: #78350f;
+      font-size: 1.8rem;
+      font-weight: 900;
+      box-shadow: 0 12px 30px #fbbf2433;
+    }
+    .coin:last-child {
+      background: linear-gradient(145deg, #a7f3d0, var(--green));
+      color: #064e3b;
+      box-shadow: 0 12px 30px #34d39933;
+    }
+    .scene.active .coin:first-child {
+      animation: float 2.4s ease-in-out infinite;
+    }
+    .scene.active .coin:last-child {
+      animation: float 2.4s .4s ease-in-out infinite;
+    }
+    .hero-arrow {
+      color: var(--muted);
+      font-size: 2rem;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 24px 0;
+    }
+    .card {
+      padding: 20px 14px;
+      border: 1px solid #ffffff14;
+      border-radius: 18px;
+      background: #ffffff0a;
+    }
+    .card .icon {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 10px;
+      border-radius: 14px;
+      background: #34d39921;
+      color: var(--green);
+      font-size: 1.4rem;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+    .card p {
+      margin: 0;
+      font-size: .9rem;
+    }
+    .footnote {
+      max-width: 720px;
+      margin: 18px auto 0;
+    }
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin: 26px 0;
+    }
+    .flow-item {
+      padding: 14px 18px;
+      border: 1px solid #60a5fa44;
+      border-radius: 14px;
+      background: #60a5fa16;
+      color: #dbeafe;
+      font-weight: 700;
+    }
+    .flow-arrow {
+      color: var(--green);
+      font-size: 1.5rem;
+    }
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .checks li {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #34d39916;
+      color: #a7f3d0;
+    }
+    .condition-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 700px;
+      margin: 24px auto;
+    }
+    .condition {
+      padding: 16px;
+      border: 1px solid #ffffff14;
+      border-radius: 16px;
+      background: #ffffff0a;
+      font-weight: 700;
+    }
+    .risk-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 24px 0;
+    }
+    .risk {
+      padding: 14px 18px;
+      border: 1px solid #fb718544;
+      border-radius: 14px;
+      background: #fb718514;
+      color: #fecdd3;
+      font-weight: 700;
+    }
+    .formula {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 26px auto;
+    }
+    .formula span {
+      padding: 12px 16px;
+      border: 1px solid #34d39944;
+      border-radius: 12px;
+      background: #34d39916;
+      color: #d1fae5;
+      font-weight: 700;
+    }
+    .formula b {
+      color: var(--gold);
+      font-size: 1.4rem;
+    }
+    .conclusion {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: auto auto 1fr auto;
+      gap: 12px;
+      align-items: center;
+      margin-top: 16px;
+    }
+    .control-button {
+      padding: 10px 16px;
+      border: 1px solid #ffffff1f;
+      border-radius: 12px;
+      background: #ffffff0a;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .control-button:hover {
+      background: #ffffff14;
+    }
+    .control-button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 2px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+    .time {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .hint {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: .85rem;
+      text-align: center;
+    }
+    .reveal {
+      opacity: 0;
+    }
+    .scene.active .reveal {
+      animation: rise .65s ease both;
+    }
+    .scene.active .delay-1 {
+      animation-delay: .12s;
+    }
+    .scene.active .delay-2 {
+      animation-delay: .24s;
+    }
+    .scene.active .delay-3 {
+      animation-delay: .36s;
+    }
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    @keyframes float {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+    @media (max-width: 640px) {
+      .header {
+        align-items: start;
+        flex-direction: column;
+      }
+      .stage {
+        min-height: 560px;
+      }
+      .scene {
+        padding: 24px 18px;
+      }
+      .cards,
+      .condition-grid {
+        grid-template-columns: 1fr;
+      }
+      .controls {
+        grid-template-columns: auto auto 1fr;
+      }
+      .time {
+        grid-column: 1 / -1;
+        text-align: center;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div>
+        <p class="eyebrow">Animation explicative</p>
+        <h1>Liberté économique et prospérité</h1>
+      </div>
+      <span class="duration">1 minute · 6 scènes</span>
+    </header>
+    <section class="stage" id="stage" aria-label="Animation explicative sur la liberté économique et la prospérité">
+      <section class="scene active" data-start="0" data-end="7">
+        <div class="scene-content">
+          <p class="kicker reveal">Question économique</p>
+          <h2 class="hero-title reveal delay-1">La liberté économique peut-elle rendre un pays <span class="accent">prospère</span> ?</h2>
+          <div class="hero-visual reveal delay-2" aria-hidden="true">
+            <span class="coin">€</span>
+            <span class="hero-arrow">→</span>
+            <span class="coin">↗</span>
+          </div>
+        </div>
+      </section>
+      <section class="scene" data-start="7" data-end="16">
+        <div class="scene-content">
+          <p class="kicker reveal">1 · Définition</p>
+          <h2 class="reveal delay-1">Pouvoir agir dans l’économie</h2>
+          <div class="cards reveal delay-2">
+            <article class="card">
+              <span class="icon" aria-hidden="true">↗</span>
+              <h3>Entreprendre</h3>
+              <p>Créer une entreprise ou une activité.</p>
+            </article>
+            <article class="card">
+              <span class="icon" aria-hidden="true">◆</span>
+              <h3>Investir</h3>
+              <p>Mobiliser du capital pour grandir.</p>
+            </article>
+            <article class="card">
+              <span class="icon" aria-hidden="true">⇄</span>
+              <h3>Échanger</h3>
+              <p>Commercer avec d’autres acteurs.</p>
+            </article>
+          </div>
+          <p class="footnote reveal delay-3">avec des règles claires et des droits respectés.</p>
+        </div>
+      </section>
+      <section class="scene" data-start="16" data-end="27">
+        <div class="scene-content">
+          <p class="kicker reveal">2 · Le mécanisme</p>
+          <h2 class="reveal delay-1">Elle peut stimuler la <span class="accent">prospérité</span></h2>
+          <div class="flow reveal delay-2">
+            <span class="flow-item">Investissement</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-item">Innovation</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-item">Productivité</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-item">Emplois et revenus</span>
+          </div>
+          <ul class="checks reveal delay-3">
+            <li>Croissance</li>
+            <li>Compétitivité</li>
+            <li>Recettes publiques</li>
+          </ul>
+        </div>
+      </section>
+      <section class="scene" data-start="27" data-end="38">
+        <div class="scene-content">
+          <p class="kicker reveal">3 · Les conditions</p>
+          <h2 class="reveal delay-1">Mais ce n’est pas <span class="accent">automatique</span></h2>
+          <div class="condition-grid reveal delay-2">
+            <div class="condition">Droits de propriété</div>
+            <div class="condition">État de droit</div>
+            <div class="condition">Éducation et santé</div>
+            <div class="condition">Infrastructures</div>
+          </div>
+          <p class="footnote reveal delay-3">Sans ces conditions, la croissance peut rester fragile.</p>
+        </div>
+      </section>
+      <section class="scene" data-start="38" data-end="48">
+        <div class="scene-content">
+          <p class="kicker reveal">4 · Les limites</p>
+          <h2 class="reveal delay-1">Sans règles adaptées...</h2>
+          <div class="risk-list reveal delay-2">
+            <span class="risk">Monopoles</span>
+            <span class="risk">Inégalités</span>
+            <span class="risk">Pollution</span>
+          </div>
+          <p class="footnote reveal delay-3">La liberté économique doit être encadrée pour rester bénéfique.</p>
+        </div>
+      </section>
+      <section class="scene" data-start="48" data-end="60">
+        <div class="scene-content">
+          <p class="kicker reveal">Conclusion</p>
+          <h2 class="reveal delay-1">Un levier puissant,<br>pas une <span class="accent">garantie</span>.</h2>
+          <div class="formula reveal delay-2">
+            <span>Liberté économique</span>
+            <b>+</b>
+            <span>Institutions solides</span>
+            <b>+</b>
+            <span>Investissement dans les personnes</span>
+          </div>
+          <p class="conclusion reveal delay-3">C’est cette combinaison qui peut produire une prospérité durable.</p>
+        </div>
+      </section>
+    </section>
+    <div class="controls">
+      <button class="control-button" id="playButton" type="button" aria-label="Mettre en pause">Pause</button>
+      <button class="control-button" id="restartButton" type="button">Recommencer</button>
+      <input id="progress" type="range" min="0" max="60" step="0.1" value="0" aria-label="Progression de l’animation">
+      <span class="time" id="timeLabel">0:00 / 1:00</span>
+    </div>
+    <p class="hint">Espace : lecture/pause · ← → : reculer ou avancer de 5 secondes</p>
+  </main>
+  <script>
+    const scenes = Array.from(document.querySelectorAll('.scene'));
+    const playButton = document.querySelector('#playButton');
+    const restartButton = document.querySelector('#restartButton');
+    const progress = document.querySelector('#progress');
+    const timeLabel = document.querySelector('#timeLabel');
+    const duration = Math.max(...scenes.map(scene => Number(scene.dataset.end)));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let currentTime = 0;
+    let playing = !reducedMotion;
+    let previousTimestamp = null;
+    let activeScene = -1;
+
+    function formatTime(value) {
+      const minutes = Math.floor(value / 60);
+      const seconds = Math.floor(value % 60).toString().padStart(2, '0');
+      return `${minutes}:${seconds}`;
+    }
+
+    function renderScene() {
+      const index = scenes.findIndex(scene => currentTime >= Number(scene.dataset.start) && currentTime < Number(scene.dataset.end));
+      const nextIndex = index === -1 ? scenes.length - 1 : index;
+      if (nextIndex !== activeScene) {
+        activeScene = nextIndex;
+        scenes.forEach((scene, sceneIndex) => scene.classList.toggle('active', sceneIndex === activeScene));
+      }
+    }
+
+    function render() {
+      renderScene();
+      progress.value = currentTime;
+      timeLabel.textContent = `${formatTime(currentTime)} / ${formatTime(duration)}`;
+    }
+
+    function setPlaying(value) {
+      playing = value;
+      playButton.textContent = playing ? 'Pause' : 'Lecture';
+      playButton.setAttribute('aria-label', playing ? 'Mettre en pause' : 'Lancer la lecture');
+    }
+
+    function togglePlay() {
+      if (currentTime >= duration) {
+        currentTime = 0;
+      }
+      setPlaying(!playing);
+      render();
+    }
+
+    function seek(value) {
+      currentTime = Math.max(0, Math.min(duration, value));
+      if (currentTime >= duration) {
+        setPlaying(false);
+      }
+      render();
+    }
+
+    function tick(timestamp) {
+      if (previousTimestamp !== null && playing) {
+        const delta = Math.min((timestamp - previousTimestamp) / 1000, .25);
+        currentTime = Math.min(duration, currentTime + delta);
+        if (currentTime >= duration) {
+          setPlaying(false);
+        }
+        render();
+      }
+      previousTimestamp = timestamp;
+      requestAnimationFrame(tick);
+    }
+
+    playButton.addEventListener('click', togglePlay);
+    restartButton.addEventListener('click', () => {
+      currentTime = 0;
+      setPlaying(true);
+      render();
+    });
+    progress.addEventListener('input', event => seek(Number(event.target.value)));
+    document.addEventListener('keydown', event => {
+      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLButtonElement) {
+        return;
+      }
+      if (event.code === 'Space') {
+        event.preventDefault();
+        togglePlay();
+      }
+      if (event.code === 'ArrowRight') {
+        event.preventDefault();
+        seek(currentTime + 5);
+      }
+      if (event.code === 'ArrowLeft') {
+        event.preventDefault();
+        seek(currentTime - 5);
+      }
+    });
+
+    progress.max = duration;
+    setPlaying(playing);
+    render();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
